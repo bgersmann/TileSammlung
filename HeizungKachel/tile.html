@@ -17,6 +17,7 @@
         --idle: color-mix(in srgb, var(--content-color) 35%, transparent);
     }
     * { box-sizing: border-box; }
+    .fai { height: 1em; vertical-align: -0.125em; }
     html, body { height: 100%; overflow: hidden; }
     /* The margins of the html-sdk become padding, so that the height of the tile is known. */
     body { margin: 0 !important; }
@@ -98,15 +99,24 @@
     // Values come from variable formatting and names from the configuration: never treat them as markup.
     const E = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const has = (value) => value !== undefined && value !== null && value !== '';
-    // Symcon's own icons are registered under the kit prefix only, so the family is chosen per icon.
-    const isKitIcon = (name) => {
+    // Die Icon-Pfade stecken bereits in icons.js: Icons werden direkt als fertiges SVG
+    // eingesetzt, damit icons.js nichts nachträglich austauschen muss (kein Flackern).
+    const faData = (name) => {
         try {
-            return !!window['___FONT_AWESOME___'].styles.fak[name];
+            const styles = window['___FONT_AWESOME___'].styles;
+            return (styles.fak && styles.fak[name]) || (styles.fal && styles.fal[name]) || null;
         } catch (e) {
-            return false;
+            return null;
         }
     };
-    const icon = (name) => `<i class="${isKitIcon(name) ? 'fa-kit' : 'fa-light'} fa-${E(name)}"></i>`;
+    const icon = (name) => {
+        const data = faData(String(name ?? ''));
+        if (data) {
+            const path = Array.isArray(data[4]) ? data[4].join(' ') : data[4];
+            return `<svg class="fai" style="width:${(data[0] / data[1]).toFixed(3)}em" viewBox="0 0 ${data[0]} ${data[1]}" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="${path}"></path></svg>`;
+        }
+        return `<i class="fa-light fa-${E(name)}"></i>`;
+    };
 
     // Clicking a value opens its variable in the visualization.
     const openAttr = (key) => {
