@@ -280,5 +280,7 @@
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(fit);
     }
+    // icons.js ersetzt die <i>-Platzhalter erst nach dem ersten fit() durch SVGs: danach erneut einpassen.
+    new MutationObserver(() => requestAnimationFrame(fit)).observe(box, { childList: true, subtree: true });
     render();
 </script>

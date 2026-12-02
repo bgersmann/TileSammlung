@@ -12,6 +12,8 @@
             "Value visible": "Wert zeigen",
             "Name visible": "Name zeigen",
             "Icon: any Font Awesome name, e.g. lightbulb, power-off, droplet, temperature-half.": "Icon: beliebiger Font-Awesome-Name, z.B. lightbulb, power-off, droplet, temperature-half.",
+            "Active when": "Aktiv bei",
+            "Active when: highlights the cell in the accent color (like a boolean that is on). Raw values comma separated or comparisons, e.g. '1, 2' or '>0' or '>=50' or 'Aktiv'. Empty = only booleans that are true.": "Aktiv bei: hebt die Zelle in der Akzentfarbe hervor (wie eine Bool-Variable auf an). Rohwerte kommagetrennt oder Vergleiche, z.B. '1, 2' oder '>0' oder '>=50' oder 'Aktiv'. Leer = nur wahre Bool-Variablen.",
             "Instance is active": "Instanz ist aktiv",
             "No entries configured yet": "Noch keine Einträge konfiguriert",
             "No entries configured": "Keine Einträge konfiguriert",

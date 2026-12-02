@@ -167,6 +167,57 @@ class IconRaster extends IPSModuleStrict
         return '';
     }
 
+    /**
+     * Hervorhebung einer Zelle (Akzentfarbe wie Bool "an"): Ohne "Aktiv bei" gilt nur
+     * eine wahre Bool-Variable als aktiv. Mit "Aktiv bei" entscheidet der Rohwert:
+     * kommagetrennte Werte (Textvergleich) oder Vergleiche wie ">0", ">=50", "<10",
+     * "!=0" - damit funktioniert die Hervorhebung für beliebige Variablentypen.
+     */
+    private function IsActive(int $objectID, bool $isVariable, bool $isBool, array $item): bool
+    {
+        if (!$isVariable) {
+            return false;
+        }
+        $spec = trim((string) ($item['ActiveValues'] ?? ''));
+        if ($spec === '') {
+            return $isBool && GetValueBoolean($objectID);
+        }
+        $raw = GetValue($objectID);
+        $text = is_bool($raw) ? ($raw ? '1' : '0') : trim((string) $raw);
+        $numeric = is_numeric(str_replace(',', '.', $text)) ? (float) str_replace(',', '.', $text) : null;
+        foreach (explode(',', $spec) as $entry) {
+            $entry = trim($entry);
+            if ($entry === '') {
+                continue;
+            }
+            if (preg_match('/^(>=|<=|!=|>|<|=)\s*(-?\d+(?:[.,]\d+)?)$/', $entry, $m)) {
+                if ($numeric === null) {
+                    continue;
+                }
+                $compare = (float) str_replace(',', '.', $m[2]);
+                $match = match ($m[1]) {
+                    '>'  => $numeric > $compare,
+                    '<'  => $numeric < $compare,
+                    '>=' => $numeric >= $compare,
+                    '<=' => $numeric <= $compare,
+                    '!=' => $numeric != $compare,
+                    '='  => $numeric == $compare
+                };
+                if ($match) {
+                    return true;
+                }
+                continue;
+            }
+            if (strcasecmp($entry, $text) === 0) {
+                return true;
+            }
+            if ($numeric !== null && is_numeric(str_replace(',', '.', $entry)) && (float) str_replace(',', '.', $entry) == $numeric) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private function IsConfigured(int $objectID): bool
     {
         foreach ($this->Items() as $item) {
@@ -217,7 +268,7 @@ class IconRaster extends IPSModuleStrict
             'group'    => trim((string) ($item['Group'] ?? '')),
             'icon'     => $icon,
             'value'    => $isVariable ? GetValueFormatted($objectID) : null,
-            'active'   => $isBool ? GetValueBoolean($objectID) : false,
+            'active'   => $this->IsActive($objectID, $isVariable, $isBool, $item),
             'action'   => $isScript || ($isBool && HasAction($objectID)),
             'showIcon' => (bool) ($item['ShowIcon'] ?? true),
             'showValue'=> (bool) ($item['ShowValue'] ?? true) && $isVariable,

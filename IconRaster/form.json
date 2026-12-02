@@ -67,12 +67,23 @@
                     "width": "100px",
                     "add": true,
                     "edit": { "type": "CheckBox" }
+                },
+                {
+                    "caption": "Active when",
+                    "name": "ActiveValues",
+                    "width": "120px",
+                    "add": "",
+                    "edit": { "type": "ValidationTextBox" }
                 }
             ]
         },
         {
             "type": "Label",
             "caption": "Icon: any Font Awesome name, e.g. lightbulb, power-off, droplet, temperature-half."
+        },
+        {
+            "type": "Label",
+            "caption": "Active when: highlights the cell in the accent color (like a boolean that is on). Raw values comma separated or comparisons, e.g. '1, 2' or '>0' or '>=50' or 'Aktiv'. Empty = only booleans that are true."
         }
     ],
     "actions": [],

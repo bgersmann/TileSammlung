@@ -43,8 +43,12 @@ angezeigt werden; das Icon kommt aus der Liste, sonst vom Objekt, sonst ein Stan
   Zustand farblich hervorgehoben; Bool-Variablen ohne Aktion sind reine Anzeige.
 - **Skripte** werden per Tipp gestartet (kurzes Aufleuchten als Rückmeldung).
 - Alle anderen Variablen sind reine Anzeige.
-- **Gruppen:** Aufeinanderfolgende Einträge mit gleichem Gruppennamen erhalten eine
-  hervorgehobene Gruppenüberschrift (Akzentmarker + Trennlinie) über die volle Breite.
+- **Gruppen:** Aufeinanderfolgende Einträge mit gleichem Gruppennamen werden zu einer
+  umrahmten Box mit Überschrift; dahinter läuft das Raster in derselben Zeile weiter.
+- **Aktiv bei:** hebt die Zelle wertabhängig in der Akzentfarbe hervor (wie Bool auf an) –
+  Rohwerte kommagetrennt oder Vergleiche (`>0`, `>=50`, `<10`, `!=0`, Texte). Leer = nur
+  wahre Bool-Variablen. Die Farbe ist die Akzentfarbe der Visualisierung, nicht die der
+  Variablen-Darstellung.
 
 Das Raster passt Zellgröße und Schrift automatisch an die Kachelgröße an.
 
