@@ -29,7 +29,7 @@
     .head { display: flex; align-items: center; gap: .7em; min-width: 0; flex: none; }
     .ic { position: relative; font-size: 1.3em; width: 1.3em; text-align: center; flex: none; line-height: 1; }
     .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--idle); }
-    .ic .dot { position: absolute; right: -4px; bottom: -3px; box-shadow: 0 0 0 2px var(--card-color); }
+    .ic .dot { position: absolute; right: -4px; bottom: -3px; outline: 2px solid var(--card-color); }
     .dot.run { background: var(--ok); animation: pulse 2.2s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
     .ht { min-width: 0; line-height: 1.25; flex: 1; }
@@ -42,10 +42,11 @@
     .titled .head .ic, .titled .head .name { display: none; }
     .titled .head .inline-dot { display: inline-block; margin-right: 2px; }
 
+    /* Kennzahlen nach WWX: Beschriftung oben in kleinen Großbuchstaben, Wert darunter. */
     .kpis { display: flex; gap: .55em; flex: none; }
-    .kpi { flex: 1 1 0; min-width: 0; line-height: 1.15; }
+    .kpi { flex: 1 1 0; min-width: 0; line-height: 1.15; display: flex; flex-direction: column-reverse; gap: 2px; }
     .kpi .v { font-size: 1.45em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kpi .l { font-size: .74em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi .l { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .barx { min-width: 0; flex: none; }
     .barx .r { display: flex; justify-content: space-between; gap: .5em; font-size: .76em; line-height: 1.35; color: var(--muted); }

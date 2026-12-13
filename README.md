@@ -1,6 +1,7 @@
 # TileSammlung
 
-Sammlung von HTML-SDK-Kacheln für die Kachel-Visualisierung (Design angelehnt an UnifiNet).
+Sammlung von HTML-SDK-Kacheln für die Kachel-Visualisierung (Design angelehnt an UnifiNet,
+Farb- und Maßregeln nach dem WwxTileVisu-Design-Leitfaden).
 
 ## Module
 
@@ -114,3 +115,16 @@ sofort. Alle Variablen optional, Klick öffnet die jeweilige Variable.
 Neues Modulverzeichnis neben `HausgeraeteKachel` anlegen, `libs/TileHelper.php` einbinden
 (`use TileHelper;`), `TileState()` und `TileFile()` implementieren und eine eigene
 `tile.html` nach dem gleichen Muster erstellen.
+
+## Changelog
+
+### 13.12.2026
+
+- Alle sechs Kacheln an den WwxTileVisu-Design-Leitfaden angepasst (ohne wwx.css/wwx.js):
+  Kennzahlen-Beschriftung oben in kleinen Grossbuchstaben; Chips 22 px / Radius 6 / 11 px;
+  Radius 6 an Zellen, Gruppen und Steppern; Schalter an = Akzent voll, aus = Akzent getoent
+  (Toggle-Spur, Hund-Schalter, Raster-Zellen); Skript-Zellen im Raster bleiben neutral;
+  Anzeige-Zustaende (Aktiv bei) OK-gruen getoent; Tank-/Akku-Balken im Normalbereich gruen;
+  Verlaufs-Graphen in gedimmter Schriftfarbe; Stepper -/+ 30 px mit gleich hohem Akzent-Wert;
+  Schrift auf Akzent aus der Visu (--on-accent-color); Rollenfarben als Variablen.
+- TileHelper: Zustand wird nur noch an die Visualisierung gesendet, wenn er sich geaendert hat.

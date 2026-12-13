@@ -3,11 +3,13 @@
 <style>
     :root {
         /* --accent-color, --content-color and --card-color are provided by the html-sdk. */
+        /* Rollenfarben nach WWX: OK, Warnung, Fehler, Ereignis (Orange), "Alle" (Violett). */
         --ok: #19d400;
         --warn: #f5b800;
-        --orange: #ff8c00;
+        --event: #ff8c00;
         --err: #f55143;
-        --violet: #b26ae6;
+        --all: #b26ae6;
+        --dimbar: color-mix(in srgb, var(--content-color) 45%, transparent);
         --muted: rgba(128, 128, 128, .95);
         --muted: color-mix(in srgb, var(--content-color) 62%, transparent);
         --track: rgba(128, 128, 128, .22);
@@ -32,12 +34,13 @@
     /* Symcon draws icon and name itself when the tile has a title bar. */
     .titled .head .ic, .titled .head .name { display: none; }
 
-    .chip { font-size: .74em; padding: 2px 8px; border-radius: 10px; background: var(--track); white-space: nowrap; flex: none; }
+    /* Zustands-Chip nach WWX: 22 px hoch, Radius 6, 11-px-Schrift, Rollenfarben. */
+    .chip { box-sizing: border-box; height: 22px; display: inline-flex; align-items: center; font-size: 11px; padding: 0 8px; border-radius: 6px; background: var(--track); white-space: nowrap; flex: none; }
     .chip.uv0 { background: var(--ok); color: #0b2800; }
     .chip.uv3 { background: var(--warn); color: #221a00; }
-    .chip.uv6 { background: var(--orange); color: #2b1600; }
+    .chip.uv6 { background: var(--event); color: #2b1600; }
     .chip.uv8 { background: var(--err); color: #2d0400; }
-    .chip.uv11 { background: var(--violet); color: #1d0033; }
+    .chip.uv11 { background: var(--all); color: #1d0033; }
 
     .main { display: flex; align-items: center; gap: 1em; flex: none; min-width: 0; }
     .temp { font-size: 2.2em; line-height: 1.05; white-space: nowrap; }
@@ -48,16 +51,18 @@
     .wind .ws { font-size: .95em; }
     .wind .wg { font-size: .74em; color: var(--muted); }
 
+    /* Kennzahlen nach WWX: Beschriftung oben in kleinen Großbuchstaben, Wert darunter. */
     .kpis { display: flex; gap: .55em; flex: none; }
-    .kpi { flex: 1 1 0; min-width: 0; line-height: 1.15; }
+    .kpi { flex: 1 1 0; min-width: 0; line-height: 1.15; display: flex; flex-direction: column-reverse; gap: 2px; }
     .kpi .v { font-size: 1.25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .kpi .l { font-size: .74em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi .l { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .rain { flex: none; min-width: 0; }
     .rain .r { display: flex; justify-content: space-between; gap: .5em; font-size: .76em; line-height: 1.35; color: var(--muted); }
     .rain .r span:last-child { color: var(--content-color); white-space: nowrap; }
     .rgraph { display: flex; align-items: flex-end; gap: 2px; height: 38px; margin-top: 4px; }
-    .rgraph i { flex: 1 1 0; min-width: 1px; border-radius: 2px 2px 0 0; background: var(--accent-color); }
+    /* Verlauf in gedimmter Schriftfarbe (WWX): die Akzentfarbe bleibt der Bedienung. */
+    .rgraph i { flex: 1 1 0; min-width: 1px; border-radius: 2px 2px 0 0; background: var(--dimbar); }
     .rgraph i.zero { height: 2px !important; background: var(--track); border-radius: 1px; }
     .rgraph i.future { height: 2px !important; background: transparent; border-top: 2px dotted var(--track); border-radius: 0; }
     .rlabels { display: flex; justify-content: space-between; font-size: .64em; color: var(--muted); margin-top: 2px; }

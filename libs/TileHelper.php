@@ -25,12 +25,21 @@ trait TileHelper
         return str_replace('/*INITIAL_STATE*/null', (string) $json, (string) file_get_contents($this->TileFile()));
     }
 
-    /** Schickt den kompletten Zustand an alle offenen Visualisierungen. */
+    /**
+     * Schickt den kompletten Zustand an alle offenen Visualisierungen - aber nur,
+     * wenn er sich seit dem letzten Push geändert hat: jede Übertragung zeichnet
+     * die Kachel auf allen Geräten neu.
+     */
     private function TilePush(): void
     {
         $state = $this->TileState();
         $state['inactive'] = $this->GetStatus() !== IS_ACTIVE;
-        $this->UpdateVisualizationValue((string) json_encode($state, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE));
+        $json = (string) json_encode($state, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        if ($json === $this->GetBuffer('TileLast')) {
+            return;
+        }
+        $this->SetBuffer('TileLast', $json);
+        $this->UpdateVisualizationValue($json);
     }
 
     /** Formatierter Wert einer Variable oder null, wenn keine konfiguriert ist. */

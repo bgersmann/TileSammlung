@@ -9,10 +9,14 @@
         --track: color-mix(in srgb, var(--content-color) 14%, transparent);
         --cellbg: rgba(128, 128, 128, .08);
         --cellbg: color-mix(in srgb, var(--content-color) 5%, transparent);
-        --activebg: rgba(0, 205, 171, .14);
-        --activebg: color-mix(in srgb, var(--accent-color) 14%, transparent);
         --line: rgba(128, 128, 128, .18);
         --line: color-mix(in srgb, var(--content-color) 10%, transparent);
+        /* WWX: Rollen- und Bedienfarben. */
+        --ok: #19d400;
+        --okbg: color-mix(in srgb, var(--ok) 14%, transparent);
+        --tint: color-mix(in srgb, var(--accent-color) 16%, transparent);
+        --tint-text: color-mix(in srgb, var(--accent-color) 72%, var(--content-color));
+        --on-accent: var(--on-accent-color, #101114);
     }
     * { box-sizing: border-box; }
     .fai { height: 1em; vertical-align: -0.125em; }
@@ -25,18 +29,24 @@
          align-content: flex-start; align-items: stretch; gap: 7px; }
 
     .cell { display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 2px; padding: .45em .3em; border-radius: 10px; background: var(--cellbg);
+            gap: 2px; padding: .45em .3em; border-radius: 6px; background: var(--cellbg);
             border: 0; font: inherit; color: inherit; min-width: 0; line-height: 1.2; text-align: center;
             width: var(--cell, 84px); max-width: 100%; flex: none; }
     button.cell { cursor: pointer; transition: transform .1s; }
     button.cell:active { transform: scale(.94); }
-    .cell.on { background: var(--activebg); }
-    .cell.on .ic { color: var(--accent-color); }
+    /* WWX: Schalter an = Akzent voll, aus = Akzent getönt; reine Aktionen (Skripte,
+       Klasse act) bleiben neutral; ein Anzeige-Zustand (div) ist OK-grün getönt. */
+    button.cell.on { background: var(--accent-color); }
+    button.cell.on .ic, button.cell.on .nm, button.cell.on .val { color: var(--on-accent); }
+    button.cell:not(.on):not(.act) { background: var(--tint); }
+    button.cell:not(.on):not(.act) .ic, button.cell:not(.on):not(.act) .nm { color: var(--tint-text); }
+    div.cell.on { background: var(--okbg); }
+    div.cell.on .ic { color: var(--ok); }
     .cell.flash .ic { animation: flash .5s; }
     @keyframes flash { 0% { color: var(--accent-color); } 100% { color: inherit; } }
 
     /* A group is a framed box only as wide as its cells: header inside, cells wrapping below. */
-    .gbox { border: 1px solid var(--line); border-radius: 13px; padding: 7px; max-width: 100%;
+    .gbox { border: 1px solid var(--line); border-radius: 6px; padding: 7px; max-width: 100%;
             display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .ggrid { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; align-content: flex-start; align-items: stretch; }
     .grp { display: flex; align-items: center; gap: .6em; min-width: 0; padding: 0 2px;
@@ -113,12 +123,14 @@
 
     function cell(item) {
         const tag = item.action ? 'button' : 'div';
+        // Skripte sind reine Aktionen (kein Zustand) und bleiben neutral (Klasse act).
+        const script = item.action && !has(item.value);
         const parts = [
             item.showIcon ? `<span class="ic">${icon(item.icon)}</span>` : '',
             item.showValue && has(item.value) ? `<span class="val">${E(item.value)}</span>` : '',
             item.showName ? `<span class="nm">${E(item.name)}</span>` : ''
         ].join('');
-        return `<${tag} class="cell ${item.active ? 'on' : ''}" ${item.action ? `data-press="${Number(item.id)}"` : ''} title="${E(item.name)}">${parts}</${tag}>`;
+        return `<${tag} class="cell ${item.active ? 'on' : ''} ${script ? 'act' : ''}" ${item.action ? `data-press="${Number(item.id)}"` : ''} title="${E(item.name)}">${parts}</${tag}>`;
     }
 
     function render() {
