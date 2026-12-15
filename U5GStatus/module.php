@@ -15,7 +15,7 @@ class U5GStatus extends IPSModuleStrict
 
     private const IDENTS = [
         'SIM_Provider', 'SIM_Active', 'SIM_PLMN', 'LTE_RSSI', 'LTE_RSRP', 'LTE_RSRQ', 'LTE_SNR',
-        '5G_RSRP', '5G_RSRQ', '5G_SNR', 'LTE_Bands', '5G_Bands', 'LTE_eNB_ID', 'LTE_Sector_ID', 'LTE_TAC', 'LTE_PCI'
+        '5G_RSRP', '5G_RSRQ', '5G_SNR', 'LTE_Bands', '5G_Bands', 'LTE_Cell_ID', 'LTE_eNB_ID', 'LTE_Sector_ID', 'LTE_TAC', 'LTE_PCI'
     ];
 
     public function Create(): void

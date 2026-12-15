@@ -57,6 +57,7 @@
         .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8em; }
         .rows .row { border-top: 0; }
     }
+    @media (min-width: 560px) { .rows { grid-template-columns: repeat(3, auto); } }
     .hist { flex: 1 1 100px; min-height: 100px; display: flex; flex-direction: column; gap: .35em; }
     .hh { display: flex; align-items: center; gap: 6px; flex: none; font-size: .78em; }
     .hh button { height: 22px; padding: 0 8px; font-size: 11px; }

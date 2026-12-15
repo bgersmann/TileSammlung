@@ -80,13 +80,15 @@
         const sub = state.stale ? `Keine aktuellen Daten · Stand ${state.updated || 'unbekannt'}`
             : [v.SIM_Provider, v.SIM_PLMN, v.SIM_Active === false ? 'SIM inaktiv' : ''].filter(has).join(' · ');
         const tags = `<span class="tag ${lte ? 'on' : ''}" ${open(state.ids.LTE_Bands)}>LTE ${E(lte ? v.LTE_Bands : 'aus')}</span><span class="tag ${nr ? 'on' : ''}" ${open(state.ids['5G_Bands'])}>5G ${E(nr ? v['5G_Bands'] : 'aus')}</span>`;
-        const row = (label, value, id) => has(value) ? `<div class="row" data-p="20" ${open(id)}><span>${label}</span><span>${E(value)}</span></div>` : '';
+        const row = (label, value, id, p = 20) => has(value) ? `<div class="row" data-p="${p}" ${open(id)}><span>${label}</span><span>${E(value)}</span></div>` : '';
         box.innerHTML = head('tower-cell', state.name, sub, dot, '') + `<div class="btns">${tags}</div>`
             + `<div class="cols"><div>${lte ? section('LTE-Signal', 'LTE', 2) : '<div class="note" data-p="15">Derzeit keine LTE-Verbindung</div>'}</div><div>`
             // Ohne 5G-Verbindung stehen in den Variablen noch die letzten Werte: nicht anzeigen.
             + (nr ? section('5G-Signal', '5G', 4) : '<div class="note" data-p="15">Derzeit keine 5G-Verbindung</div>') + '</div></div>'
-            + `<div class="grp" data-p="20">Funkzelle</div><div class="rows">`
-            + row('Mast (eNB) / Sektor', has(v.LTE_eNB_ID) ? `${v.LTE_eNB_ID} / ${v.LTE_Sector_ID ?? '–'}` : '', state.ids.LTE_eNB_ID)
+            + `<div class="grp" data-p="21">Funkzelle</div><div class="rows">`
+            // Die Cell ID bleibt bei wenig Platz am längsten stehen.
+            + row('Cell ID', v.LTE_Cell_ID, state.ids.LTE_Cell_ID, 1)
+            + row('Mast / Sektor', has(v.LTE_eNB_ID) ? `${v.LTE_eNB_ID} / ${v.LTE_Sector_ID ?? '–'}` : '', state.ids.LTE_eNB_ID)
             + row('PCI / TAC', has(v.LTE_PCI) ? `${v.LTE_PCI} / ${v.LTE_TAC ?? '–'}` : '', state.ids.LTE_PCI)
             + `</div>` + history()
             + (state.stale ? '' : `<div class="note" data-p="45">Stand ${E(state.updated)}</div>`);

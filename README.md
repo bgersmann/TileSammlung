@@ -113,7 +113,7 @@ sofort. Alle Variablen optional, Klick öffnet die jeweilige Variable.
 ### U5GStatus
 
 Status eines UniFi **U5G Max**: Provider, aktive LTE-/5G-Bänder mit Bandbreite, Signalbalken
-(RSRP, RSRQ, SNR) sowie Mast, Sektor, PCI und TAC. Klick auf einen Signalwert öffnet die
+(RSRP, RSRQ, SNR) sowie Cell ID, Mast, Sektor, PCI und TAC. Klick auf einen Signalwert öffnet die
 Variable. Als Quelle das Skript angeben, das den U5G ausliest (Elternobjekt der Variablen,
 Zuordnung über deren Idents). Über den **SSH Client** (Nall-chan) liest die Kachel die aktiven
 Bänder und 5G-Werte zusätzlich direkt. Bleiben neue Werte aus, wird sie als veraltet markiert.
