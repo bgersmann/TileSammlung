@@ -118,6 +118,10 @@ Variable. Als Quelle das Skript angeben, das den U5G ausliest (Elternobjekt der 
 Zuordnung über deren Idents). Über den **SSH Client** (Nall-chan) liest die Kachel die aktiven
 Bänder und 5G-Werte zusätzlich direkt. Bleiben neue Werte aus, wird sie als veraltet markiert.
 
+Bei ausreichend Platz zeigt die Kachel den **Verlauf** von LTE und 5G aus dem Archiv (umschaltbar
+RSRP/RSRQ/SNR, Standard 24 Stunden, 5 min gecacht, Variablen müssen geloggt sein). Zeiten ohne
+5G-Verbindung bleiben als Lücke, dafür muss auch die Variable mit den 5G-Bändern geloggt sein.
+
 ### U5GBands
 
 **Bandsteuerung** für den U5G Max über den SSH Client (`uiwwand-ctl`): Bänder antippen und
@@ -141,6 +145,7 @@ Neues Modulverzeichnis neben `HausgeraeteKachel` anlegen, `libs/TileHelper.php` 
 ### 15.12.2026
 
 - Neu: U5GStatus und U5GBands (UniFi U5G Max).
+- U5GStatus: Verlaufsgraph für RSRP, RSRQ und SNR.
 
 ### 13.12.2026
 

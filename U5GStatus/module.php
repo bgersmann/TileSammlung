@@ -9,6 +9,10 @@ class U5GStatus extends IPSModuleStrict
 {
     use U5GTile;
 
+    private const ARCHIVE_GUID = '{43192F0B-135B-4CE7-A0A7-1475603F3060}';
+    private const HISTORY_POINTS = 120;
+    private const HISTORY_CACHE = 300;
+
     private const IDENTS = [
         'SIM_Provider', 'SIM_Active', 'SIM_PLMN', 'LTE_RSSI', 'LTE_RSRP', 'LTE_RSRQ', 'LTE_SNR',
         '5G_RSRP', '5G_RSRQ', '5G_SNR', 'LTE_Bands', '5G_Bands', 'LTE_eNB_ID', 'LTE_Sector_ID', 'LTE_TAC', 'LTE_PCI'
@@ -21,6 +25,7 @@ class U5GStatus extends IPSModuleStrict
         $this->RegisterPropertyInteger('SourceID', 0);
         $this->RegisterPropertyInteger('SSHInstanceID', 0);
         $this->RegisterPropertyInteger('StaleMinutes', 5);
+        $this->RegisterPropertyInteger('HistoryHours', 24);
         $this->RegisterTimer('Push', 0, 'UFGS_Refresh($_IPS[\'TARGET\']);');
         $this->UseHtmlTile();
     }
@@ -46,6 +51,7 @@ class U5GStatus extends IPSModuleStrict
         if ($ssh > 0 && IPS_InstanceExists($ssh)) {
             $this->RegisterReference($ssh);
         }
+        $this->SetBuffer('History', '');
         $this->SetStatus(count($variables) > 0 ? IS_ACTIVE : IS_INACTIVE);
         $this->Refresh();
     }
@@ -110,6 +116,82 @@ class U5GStatus extends IPSModuleStrict
         return $result;
     }
 
+    /** Verlauf aus dem Archiv, auf HISTORY_POINTS Stützstellen verdichtet (5 min gecacht). */
+    private function History(array $variables): ?array
+    {
+        $hours = $this->ReadPropertyInteger('HistoryHours');
+        $archives = IPS_GetInstanceListByModuleID(self::ARCHIVE_GUID);
+        if ($hours <= 0 || count($archives) === 0) {
+            return null;
+        }
+        $cache = json_decode($this->GetBuffer('History'), true);
+        if (is_array($cache) && time() - $cache['t1'] < self::HISTORY_CACHE) {
+            return $cache;
+        }
+
+        $end = time();
+        $start = $end - $hours * 3600;
+        $records = [];
+        $first = $end;
+        foreach (['LTE_RSRP', 'LTE_RSRQ', 'LTE_SNR', '5G_RSRP', '5G_RSRQ', '5G_SNR', '5G_Bands'] as $ident) {
+            $id = $variables[$ident] ?? 0;
+            if ($id === 0 || !AC_GetLoggingStatus($archives[0], $id)) {
+                continue;
+            }
+            // Das Archiv speichert nur Änderungen: den letzten Wert vor dem Zeitraum mitnehmen.
+            $list = array_merge(
+                @AC_GetLoggedValues($archives[0], $id, $start, $end, 0) ?: [],
+                @AC_GetLoggedValues($archives[0], $id, 0, $start - 1, 1) ?: []
+            );
+            if (count($list) > 0) {
+                $records[$ident] = array_reverse($list);
+                $first = min($first, $records[$ident][0]['TimeStamp']);
+            }
+        }
+        // Solange das Archiv jünger als der Zeitraum ist, nicht überwiegend leer zeichnen.
+        $start = max($start, min($first, $end - 3600));
+
+        $bands = $this->Sample($records['5G_Bands'] ?? [], $start, $end);
+        $result = ['t0' => $start, 't1' => $end, 's' => []];
+        foreach ($records as $ident => $list) {
+            if ($ident === '5G_Bands') {
+                continue;
+            }
+            [$net, $key] = explode('_', $ident);
+            $points = $this->Sample($list, $start, $end);
+            if ($net === '5G') {
+                // Ohne 5G-Verbindung bleibt der letzte Wert stehen: dort eine Lücke lassen.
+                foreach ($points as $i => $point) {
+                    $points[$i] = $bands[$i] === 'Keine' ? null : $point;
+                }
+            }
+            $result['s'][$key][$net] = $points;
+        }
+        $this->SetBuffer('History', (string) json_encode($result));
+        return $result;
+    }
+
+    /** Mittelwert je Abschnitt; ohne neuen Wert gilt der vorherige weiter, vor dem ersten null. */
+    private function Sample(array $records, int $start, int $end): array
+    {
+        $points = [];
+        $last = null;
+        $index = 0;
+        for ($i = 1; $i <= self::HISTORY_POINTS; $i++) {
+            $until = $start + ($end - $start) * $i / self::HISTORY_POINTS;
+            $values = [];
+            while ($index < count($records) && $records[$index]['TimeStamp'] <= $until) {
+                $last = $records[$index]['Value'];
+                if ($records[$index]['TimeStamp'] >= $start) {
+                    $values[] = $last;
+                }
+                $index++;
+            }
+            $points[] = count($values) > 0 && is_numeric($last) ? round(array_sum($values) / count($values), 1) : $last;
+        }
+        return $points;
+    }
+
     private function TileFile(): string
     {
         return __DIR__ . '/tile.js';
@@ -129,6 +211,7 @@ class U5GStatus extends IPSModuleStrict
             'name'    => IPS_GetName($this->InstanceID),
             'v'       => $values,
             'ids'     => $variables,
+            'hist'    => $this->History($variables),
             'updated' => $updated > 0 ? date('d.m. H:i', $updated) : '',
             'stale'   => time() - $updated > $this->ReadPropertyInteger('StaleMinutes') * 60
         ];
