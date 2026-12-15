@@ -1,0 +1,10 @@
+{
+    "elements": [
+        { "type": "Label", "caption": "Zeigt die Variablen des Skripts, das den U5G per SSH ausliest." },
+        { "type": "SelectObject", "name": "SourceID", "caption": "Leseskript (Elternobjekt der Variablen)" },
+        { "type": "SelectInstance", "name": "SSHInstanceID", "caption": "SSH Client (für aktive Bänder und 5G-Werte)", "validModules": ["{732B8B48-454C-1976-76AD-28ACEE8EEEFA}"] },
+        { "type": "NumberSpinner", "name": "StaleMinutes", "caption": "Als veraltet markieren nach", "suffix": " Minuten", "minimum": 1, "maximum": 1440 }
+    ],
+    "actions": [],
+    "status": []
+}

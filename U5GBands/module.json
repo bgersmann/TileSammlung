@@ -1,0 +1,12 @@
+{
+    "id": "{C23EB4FD-EB00-4032-BDA7-4493A260EEA1}",
+    "name": "U5GBands",
+    "type": 3,
+    "vendor": "",
+    "aliases": ["U5G Max Bandsteuerung"],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "UFGB",
+    "url": ""
+}

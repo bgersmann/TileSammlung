@@ -110,6 +110,26 @@ die **Heizkurve** (Viessmann-Näherung über Raumsoll, Neigung, Niveau) mit dem
 aktuellen Betriebspunkt aus Außentemperatur und Vorlauf-Ist; sie folgt den Steppern
 sofort. Alle Variablen optional, Klick öffnet die jeweilige Variable.
 
+### U5GStatus
+
+Status eines UniFi **U5G Max**: Provider, aktive LTE-/5G-Bänder mit Bandbreite, Signalbalken
+(RSRP, RSRQ, SNR) sowie Mast, Sektor, PCI und TAC. Klick auf einen Signalwert öffnet die
+Variable. Als Quelle das Skript angeben, das den U5G ausliest (Elternobjekt der Variablen,
+Zuordnung über deren Idents). Über den **SSH Client** (Nall-chan) liest die Kachel die aktiven
+Bänder und 5G-Werte zusätzlich direkt. Bleiben neue Werte aus, wird sie als veraltet markiert.
+
+### U5GBands
+
+**Bandsteuerung** für den U5G Max über den SSH Client (`uiwwand-ctl`): Bänder antippen und
+„Übernehmen". Der U5G vergisst die Auswahl beim Neustart und UniFi kann sie zurücksetzen –
+die **Überwachung** vergleicht daher regelmäßig Soll und Ist (Standard: alle 2 Minuten) und
+setzt die Bänder bei Abweichung neu; ist der U5G nicht erreichbar, folgt alle 30 Sekunden ein
+neuer Versuch. „Alle freigeben" stellt die ursprüngliche Einstellung wieder her und schaltet
+die Überwachung aus. Findet der U5G mit der Auswahl kein Netz, warnt die Kachel nur.
+
+Beide U5G-Kacheln teilen sich `libs/U5GTile.php` und `libs/U5GBase.html`; ihre `tile.js`
+enthält nur den jeweiligen Inhalt.
+
 ## Eigene Kacheln ergänzen
 
 Neues Modulverzeichnis neben `HausgeraeteKachel` anlegen, `libs/TileHelper.php` einbinden
@@ -117,6 +137,10 @@ Neues Modulverzeichnis neben `HausgeraeteKachel` anlegen, `libs/TileHelper.php` 
 `tile.html` nach dem gleichen Muster erstellen.
 
 ## Changelog
+
+### 15.12.2026
+
+- Neu: U5GStatus und U5GBands (UniFi U5G Max).
 
 ### 13.12.2026
 

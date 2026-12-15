@@ -1,0 +1,12 @@
+{
+    "elements": [
+        { "type": "SelectInstance", "name": "SSHInstanceID", "caption": "SSH Client", "validModules": ["{732B8B48-454C-1976-76AD-28ACEE8EEEFA}"] },
+        { "type": "NumberSpinner", "name": "Interval", "caption": "Prüfintervall", "suffix": " Minuten", "minimum": 1, "maximum": 60 },
+        { "type": "ValidationTextBox", "name": "LTEBands", "caption": "Auswählbare LTE-Bänder", "width": "400px" },
+        { "type": "ValidationTextBox", "name": "NRBands", "caption": "Auswählbare 5G-Bänder", "width": "400px" }
+    ],
+    "actions": [
+        { "type": "Button", "caption": "Jetzt prüfen", "onClick": "UFGB_Check($id);" }
+    ],
+    "status": []
+}

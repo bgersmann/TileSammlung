@@ -1,0 +1,86 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/icons.js"></script>
+<style>
+    :root {
+        --on-accent: var(--on-accent-color, #101114);
+        --ok: #19d400; --warn: #f5b800; --err: #f55143;
+        --muted: color-mix(in srgb, var(--content-color) 62%, transparent);
+        --track: color-mix(in srgb, var(--content-color) 14%, transparent);
+        --line: color-mix(in srgb, var(--content-color) 10%, transparent);
+        --idle: color-mix(in srgb, var(--content-color) 35%, transparent);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; }
+    body { margin: 0 !important; }
+    #t { height: 100%; display: flex; flex-direction: column; gap: .6em; overflow-x: hidden; overflow-y: auto; }
+    .hid { display: none !important; }
+    .head { display: flex; align-items: center; gap: .7em; min-width: 0; flex: none; }
+    .ic { position: relative; font-size: 1.3em; width: 1.3em; text-align: center; flex: none; line-height: 1; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--idle); }
+    .ic .dot { position: absolute; right: -4px; bottom: -3px; outline: 2px solid var(--card-color); }
+    .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.err { background: var(--err); }
+    .ht { min-width: 0; line-height: 1.25; flex: 1; }
+    .ht div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: .78em; color: var(--muted); }
+    .inline-dot { display: none; margin-right: 4px; }
+    .titled .head .ic, .titled .head .name { display: none; }
+    .titled .inline-dot { display: inline-block; }
+    .tag { font-size: .78em; padding: .2em .6em; border-radius: 6px; background: var(--track); white-space: nowrap; flex: none; }
+    .tag.on { background: var(--accent-color); color: var(--on-accent); }
+    .grp { display: flex; align-items: center; gap: .6em; font-size: .74em; color: var(--muted); flex: none; }
+    .grp::before { content: ""; width: 3px; height: 1em; border-radius: 2px; background: var(--accent-color); flex: none; }
+    .grp::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .rows { flex: none; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: .85em; padding: .26em 0; border-top: 1px solid var(--line); font-size: .85em; line-height: 1.3; min-height: 1.9em; }
+    .row:first-child { border-top: 0; }
+    .row > span:first-child { color: var(--muted); white-space: nowrap; }
+    .row > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sig { display: grid; grid-template-columns: 3.4em 1fr 5.4em; align-items: center; gap: .6em; font-size: .85em; flex: none; line-height: 1.5; }
+    .sig > span:first-child { color: var(--muted); } .sig > span:last-child { text-align: right; white-space: nowrap; }
+    .bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 3px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
+    button { font: inherit; border: 0; color: inherit; cursor: pointer; background: var(--track); border-radius: 6px; }
+    button:disabled { opacity: .4; cursor: default; }
+    .chip { position: relative; min-width: 3.2em; height: 32px; padding: 0 10px; font-size: .85em; }
+    .chip.on, .btn.main { background: var(--accent-color); color: var(--on-accent); }
+    .chip.live::after { content: ""; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); border: 2px solid var(--card-color); }
+    .btns { display: flex; gap: 6px; flex: none; flex-wrap: wrap; }
+    .btn { height: 32px; padding: 0 12px; font-size: .85em; flex: 1 1 auto; white-space: nowrap; }
+    .note { font-size: .78em; color: var(--muted); flex: none; line-height: 1.35; }
+    .note.err { color: var(--err); } .note.warn { color: var(--warn); }
+    [data-open] { cursor: pointer; }
+</style>
+<div id="t"></div>
+<script>
+    let state = /*INITIAL_STATE*/null;
+    const params = new URLSearchParams(window.location.search);
+    const px = (n, f) => { const v = parseFloat(params.get(n)); return isNaN(v) ? f : v; };
+    const box = document.getElementById('t');
+    box.style.padding = `${px('margintop', 15)}px ${px('marginside', 15)}px ${px('marginbottom', 15)}px`;
+    if (px('margintop', 15) >= 40) { document.body.classList.add('titled'); }
+    const E = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const has = (v) => v !== undefined && v !== null && v !== '';
+    const head = (icon, name, sub, dot, right) => `<div class="head"><div class="ic"><i class="fa-light fa-${icon}"></i><span class="dot ${dot}"></span></div>
+        <div class="ht"><div class="name">${E(name)}</div><div class="sub"><span class="dot inline-dot ${dot}"></span>${E(sub)}</div></div>${right}</div>`;
+    const open = (id) => id ? `data-open="${Number(id)}"` : '';
+    // Elemente mit data-p ausblenden (höchste Zahl zuerst), bis alles passt.
+    function fit() {
+        box.querySelectorAll('.hid').forEach((e) => e.classList.remove('hid'));
+        const items = [...box.querySelectorAll('[data-p]')].sort((a, b) => b.dataset.p - a.dataset.p);
+        for (const item of items) {
+            if (box.scrollHeight <= box.clientHeight + 1) { break; }
+            item.classList.add('hid');
+        }
+    }
+    const draw = () => { if (state) { render(); fit(); } };
+    window.handleMessage = (data) => { state = typeof data === 'string' ? JSON.parse(data) : data; draw(); };
+    box.addEventListener('click', (ev) => {
+        const t = ev.target.closest('[data-open]');
+        if (t && typeof openObject === 'function') { openObject(Number(t.dataset.open)); }
+    });
+    window.addEventListener('resize', fit);
+    /*TILE_SCRIPT*/
+    draw();
+    setTimeout(fit, 400);
+</script>
