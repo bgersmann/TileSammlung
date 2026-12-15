@@ -54,8 +54,10 @@
     @media (min-width: 480px) {
         .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8em; flex: none; }
         .cols > div { display: flex; flex-direction: column; gap: .6em; min-width: 0; }
+        .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8em; }
+        .rows .row { border-top: 0; }
     }
-    .hist { flex: 1 1 120px; min-height: 120px; display: flex; flex-direction: column; gap: .35em; }
+    .hist { flex: 1 1 100px; min-height: 100px; display: flex; flex-direction: column; gap: .35em; }
     .hh { display: flex; align-items: center; gap: 6px; flex: none; font-size: .78em; }
     .hh button { height: 22px; padding: 0 8px; font-size: 11px; }
     .hh button.on { background: var(--accent-color); color: var(--on-accent); }
