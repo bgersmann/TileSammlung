@@ -58,6 +58,7 @@
     .ic { font-size: 1.45em; line-height: 1.2; }
     .val { font-size: .92em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .nm { font-size: .72em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    [data-open] { cursor: pointer; }
     .empty { margin: auto; text-align: center; color: var(--muted); font-size: .9em; width: 100%; }
 </style>
 
@@ -130,7 +131,10 @@
             item.showValue && has(item.value) ? `<span class="val">${E(item.value)}</span>` : '',
             item.showName ? `<span class="nm">${E(item.name)}</span>` : ''
         ].join('');
-        return `<${tag} class="cell ${item.active ? 'on' : ''} ${script ? 'act' : ''}" ${item.action ? `data-press="${Number(item.id)}"` : ''} title="${E(item.name)}">${parts}</${tag}>`;
+        // Schaltbare Zellen schalten; reine Anzeige-Zellen öffnen ihr Open-Ziel, wenn eins
+        // konfiguriert ist (optionale Spalte "Öffnen bei Tipp").
+        const open = !item.action && item.open > 0 ? `data-open="${Number(item.open)}"` : '';
+        return `<${tag} class="cell ${item.active ? 'on' : ''} ${script ? 'act' : ''}" ${item.action ? `data-press="${Number(item.id)}"` : open} title="${E(item.name)}">${parts}</${tag}>`;
     }
 
     function render() {
@@ -183,14 +187,18 @@
 
     box.addEventListener('click', (event) => {
         const target = event.target.closest('[data-press]');
-        if (!target) {
+        if (target) {
+            target.classList.remove('flash');
+            void target.offsetWidth;
+            target.classList.add('flash');
+            if (typeof requestAction === 'function') {
+                requestAction('Press', Number(target.dataset.press));
+            }
             return;
         }
-        target.classList.remove('flash');
-        void target.offsetWidth;
-        target.classList.add('flash');
-        if (typeof requestAction === 'function') {
-            requestAction('Press', Number(target.dataset.press));
+        const open = event.target.closest('[data-open]');
+        if (open && typeof openObject === 'function') {
+            openObject(Number(open.dataset.open));
         }
     });
 

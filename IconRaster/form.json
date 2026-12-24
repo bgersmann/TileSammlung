@@ -74,6 +74,13 @@
                     "width": "120px",
                     "add": "",
                     "edit": { "type": "ValidationTextBox" }
+                },
+                {
+                    "caption": "Open on tap",
+                    "name": "OpenID",
+                    "width": "120px",
+                    "add": 0,
+                    "edit": { "type": "SelectObject" }
                 }
             ]
         },
@@ -84,6 +91,10 @@
         {
             "type": "Label",
             "caption": "Active when: highlights the cell in the accent color (like a boolean that is on). Raw values comma separated or comparisons, e.g. '1, 2' or '>0' or '>=50' or 'Aktiv'. Empty = only booleans that are true."
+        },
+        {
+            "type": "Label",
+            "caption": "Open on tap: display cells open this object in the visualization when tapped (e.g. an overview). Switchable cells keep their switch action."
         }
     ],
     "actions": [],

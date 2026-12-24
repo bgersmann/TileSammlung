@@ -46,6 +46,8 @@ angezeigt werden; das Icon kommt aus der Liste, sonst vom Objekt, sonst ein Stan
 - Alle anderen Variablen sind reine Anzeige.
 - **Gruppen:** Aufeinanderfolgende Einträge mit gleichem Gruppennamen werden zu einer
   umrahmten Box mit Überschrift; dahinter läuft das Raster in derselben Zeile weiter.
+- **Öffnen bei Tipp:** Anzeige-Zellen können beim Antippen ein beliebiges Objekt in der
+  Visualisierung öffnen (z. B. eine Übersicht); schaltbare Zellen behalten ihre Schaltfunktion.
 - **Aktiv bei:** hebt die Zelle wertabhängig in der Akzentfarbe hervor (wie Bool auf an) –
   Rohwerte kommagetrennt oder Vergleiche (`>0`, `>=50`, `<10`, `!=0`, Texte). Leer = nur
   wahre Bool-Variablen. Die Farbe ist die Akzentfarbe der Visualisierung, nicht die der
@@ -110,30 +112,6 @@ die **Heizkurve** (Viessmann-Näherung über Raumsoll, Neigung, Niveau) mit dem
 aktuellen Betriebspunkt aus Außentemperatur und Vorlauf-Ist; sie folgt den Steppern
 sofort. Alle Variablen optional, Klick öffnet die jeweilige Variable.
 
-### U5GStatus
-
-Status eines UniFi **U5G Max**: Provider, aktive LTE-/5G-Bänder mit Bandbreite, Signalbalken
-(RSRP, RSRQ, SNR) sowie Cell ID, Mast, Sektor, PCI und TAC. Klick auf einen Signalwert öffnet die
-Variable. Als Quelle das Skript angeben, das den U5G ausliest (Elternobjekt der Variablen,
-Zuordnung über deren Idents). Über den **SSH Client** (Nall-chan) liest die Kachel die aktiven
-Bänder und 5G-Werte zusätzlich direkt. Bleiben neue Werte aus, wird sie als veraltet markiert.
-
-Bei ausreichend Platz zeigt die Kachel den **Verlauf** von LTE und 5G aus dem Archiv (umschaltbar
-RSRP/RSRQ/SNR, Standard 24 Stunden, 5 min gecacht, Variablen müssen geloggt sein). Zeiten ohne
-5G-Verbindung bleiben als Lücke, dafür muss auch die Variable mit den 5G-Bändern geloggt sein.
-
-### U5GBands
-
-**Bandsteuerung** für den U5G Max über den SSH Client (`uiwwand-ctl`): Bänder antippen und
-„Übernehmen". Der U5G vergisst die Auswahl beim Neustart und UniFi kann sie zurücksetzen –
-die **Überwachung** vergleicht daher regelmäßig Soll und Ist (Standard: alle 2 Minuten) und
-setzt die Bänder bei Abweichung neu; ist der U5G nicht erreichbar, folgt alle 30 Sekunden ein
-neuer Versuch. „Alle freigeben" stellt die ursprüngliche Einstellung wieder her und schaltet
-die Überwachung aus. Findet der U5G mit der Auswahl kein Netz, warnt die Kachel nur.
-
-Beide U5G-Kacheln teilen sich `libs/U5GTile.php` und `libs/U5GBase.html`; ihre `tile.js`
-enthält nur den jeweiligen Inhalt.
-
 ## Eigene Kacheln ergänzen
 
 Neues Modulverzeichnis neben `HausgeraeteKachel` anlegen, `libs/TileHelper.php` einbinden
@@ -141,11 +119,6 @@ Neues Modulverzeichnis neben `HausgeraeteKachel` anlegen, `libs/TileHelper.php` 
 `tile.html` nach dem gleichen Muster erstellen.
 
 ## Changelog
-
-### 15.12.2026
-
-- Neu: U5GStatus und U5GBands (UniFi U5G Max).
-- U5GStatus: Verlaufsgraph für RSRP, RSRQ und SNR.
 
 ### 13.12.2026
 

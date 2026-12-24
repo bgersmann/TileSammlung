@@ -57,6 +57,10 @@ class IconRaster extends IPSModuleStrict
             if (IPS_VariableExists($objectID)) {
                 $this->RegisterMessage($objectID, VM_UPDATE);
             }
+            $openID = (int) ($item['OpenID'] ?? 0);
+            if ($openID > 0 && IPS_ObjectExists($openID)) {
+                $this->RegisterReference($openID);
+            }
         }
 
         $this->SetStatus($count > 0 ? IS_ACTIVE : IS_INACTIVE);
@@ -262,8 +266,10 @@ class IconRaster extends IPSModuleStrict
         }
 
         $label = trim((string) ($item['Label'] ?? ''));
+        $openID = (int) ($item['OpenID'] ?? 0);
         return [
             'id'       => $objectID,
+            'open'     => ($openID > 0 && IPS_ObjectExists($openID)) ? $openID : 0,
             'name'     => $label !== '' ? $label : IPS_GetName($objectID),
             'group'    => trim((string) ($item['Group'] ?? '')),
             'icon'     => $icon,
