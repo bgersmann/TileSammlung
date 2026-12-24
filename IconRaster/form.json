@@ -76,6 +76,20 @@
                     "edit": { "type": "ValidationTextBox" }
                 },
                 {
+                    "caption": "Active color",
+                    "name": "ActiveColor",
+                    "width": "110px",
+                    "add": "",
+                    "edit": { "type": "Select", "options": [
+                        { "caption": "Standard", "value": "" },
+                        { "caption": "OK (green)", "value": "ok" },
+                        { "caption": "Warning (yellow)", "value": "warn" },
+                        { "caption": "Error (red)", "value": "err" },
+                        { "caption": "Event (orange)", "value": "event" },
+                        { "caption": "Accent", "value": "accent" }
+                    ] }
+                },
+                {
                     "caption": "Open on tap",
                     "name": "OpenID",
                     "width": "120px",

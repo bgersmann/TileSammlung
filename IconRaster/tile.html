@@ -13,6 +13,9 @@
         --line: color-mix(in srgb, var(--content-color) 10%, transparent);
         /* WWX: Rollen- und Bedienfarben. */
         --ok: #19d400;
+        --warn: #f5b800;
+        --err: #f55143;
+        --event: #ff8c00;
         --okbg: color-mix(in srgb, var(--ok) 14%, transparent);
         --tint: color-mix(in srgb, var(--accent-color) 16%, transparent);
         --tint-text: color-mix(in srgb, var(--accent-color) 72%, var(--content-color));
@@ -42,6 +45,23 @@
     button.cell:not(.on):not(.act) .ic, button.cell:not(.on):not(.act) .nm { color: var(--tint-text); }
     div.cell.on { background: var(--okbg); }
     div.cell.on .ic { color: var(--ok); }
+    /* Wählbare Rollenfarbe für "Aktiv bei": Anzeige-Zellen getönt, Schalter-Zellen voll. */
+    div.cell.on.c-warn { background: color-mix(in srgb, var(--warn) 14%, transparent); }
+    div.cell.on.c-warn .ic { color: var(--warn); }
+    div.cell.on.c-err { background: color-mix(in srgb, var(--err) 16%, transparent); }
+    div.cell.on.c-err .ic { color: var(--err); }
+    div.cell.on.c-event { background: color-mix(in srgb, var(--event) 14%, transparent); }
+    div.cell.on.c-event .ic { color: var(--event); }
+    div.cell.on.c-accent { background: var(--tint); }
+    div.cell.on.c-accent .ic { color: var(--accent-color); }
+    button.cell.on.c-ok { background: var(--ok); }
+    button.cell.on.c-ok .ic, button.cell.on.c-ok .nm, button.cell.on.c-ok .val { color: #0b2800; }
+    button.cell.on.c-warn { background: var(--warn); }
+    button.cell.on.c-warn .ic, button.cell.on.c-warn .nm, button.cell.on.c-warn .val { color: #221a00; }
+    button.cell.on.c-err { background: var(--err); }
+    button.cell.on.c-err .ic, button.cell.on.c-err .nm, button.cell.on.c-err .val { color: #2d0400; }
+    button.cell.on.c-event { background: var(--event); }
+    button.cell.on.c-event .ic, button.cell.on.c-event .nm, button.cell.on.c-event .val { color: #2b1600; }
     .cell.flash .ic { animation: flash .5s; }
     @keyframes flash { 0% { color: var(--accent-color); } 100% { color: inherit; } }
 
@@ -134,7 +154,8 @@
         // Schaltbare Zellen schalten; reine Anzeige-Zellen öffnen ihr Open-Ziel, wenn eins
         // konfiguriert ist (optionale Spalte "Öffnen bei Tipp").
         const open = !item.action && item.open > 0 ? `data-open="${Number(item.open)}"` : '';
-        return `<${tag} class="cell ${item.active ? 'on' : ''} ${script ? 'act' : ''}" ${item.action ? `data-press="${Number(item.id)}"` : open} title="${E(item.name)}">${parts}</${tag}>`;
+        const color = item.active && item.color ? `c-${E(item.color)}` : '';
+        return `<${tag} class="cell ${item.active ? 'on' : ''} ${script ? 'act' : ''} ${color}" ${item.action ? `data-press="${Number(item.id)}"` : open} title="${E(item.name)}">${parts}</${tag}>`;
     }
 
     function render() {

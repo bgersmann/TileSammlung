@@ -48,10 +48,11 @@ angezeigt werden; das Icon kommt aus der Liste, sonst vom Objekt, sonst ein Stan
   umrahmten Box mit Überschrift; dahinter läuft das Raster in derselben Zeile weiter.
 - **Öffnen bei Tipp:** Anzeige-Zellen können beim Antippen ein beliebiges Objekt in der
   Visualisierung öffnen (z. B. eine Übersicht); schaltbare Zellen behalten ihre Schaltfunktion.
-- **Aktiv bei:** hebt die Zelle wertabhängig in der Akzentfarbe hervor (wie Bool auf an) –
-  Rohwerte kommagetrennt oder Vergleiche (`>0`, `>=50`, `<10`, `!=0`, Texte). Leer = nur
-  wahre Bool-Variablen. Die Farbe ist die Akzentfarbe der Visualisierung, nicht die der
-  Variablen-Darstellung.
+- **Aktiv bei:** hebt die Zelle wertabhängig hervor – Rohwerte kommagetrennt oder
+  Vergleiche (`>0`, `>=50`, `<10`, `!=0`, Texte). Leer = nur wahre Bool-Variablen.
+  Über **Aktiv-Farbe** ist die Rolle wählbar (OK grün, Warnung gelb, Fehler rot,
+  Ereignis orange, Akzent): Anzeige-Zellen leuchten getönt, Schalter-Zellen voll in
+  der Rolle. Standard: Anzeige OK-grün getönt, Schalter Akzent.
 
 Das Raster passt Zellgröße und Schrift automatisch an die Kachelgröße an.
 

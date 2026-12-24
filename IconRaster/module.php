@@ -267,9 +267,11 @@ class IconRaster extends IPSModuleStrict
 
         $label = trim((string) ($item['Label'] ?? ''));
         $openID = (int) ($item['OpenID'] ?? 0);
+        $color = trim((string) ($item['ActiveColor'] ?? ''));
         return [
             'id'       => $objectID,
             'open'     => ($openID > 0 && IPS_ObjectExists($openID)) ? $openID : 0,
+            'color'    => in_array($color, ['ok', 'warn', 'err', 'event', 'accent'], true) ? $color : '',
             'name'     => $label !== '' ? $label : IPS_GetName($objectID),
             'group'    => trim((string) ($item['Group'] ?? '')),
             'icon'     => $icon,
